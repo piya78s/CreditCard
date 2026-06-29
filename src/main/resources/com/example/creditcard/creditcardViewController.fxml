@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="545.0" prefWidth="646.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.creditcard.creditCardController">
+   <children>
+      <Label layoutX="313.0" layoutY="54.0" prefHeight="17.0" prefWidth="77.0" text="Credit Limit :" />
+      <Label layoutX="52.0" layoutY="20.0" prefHeight="17.0" prefWidth="52.0" text="Card No :" />
+      <Label layoutX="302.0" layoutY="20.0" prefHeight="17.0" prefWidth="87.0" text="Date Of Expiry :" />
+      <Label layoutX="34.0" layoutY="120.0" text="Card Type :" />
+      <Label layoutX="39.0" layoutY="54.0" text="Holder Name :" />
+      <Label layoutX="21.0" layoutY="87.0" text="Gateway Name :" />
+      <TextField fx:id="holderNameTF" layoutX="120.0" layoutY="50.0" />
+      <TextField fx:id="cardNoTF" layoutX="120.0" layoutY="16.0" />
+      <Button layoutX="346.0" layoutY="96.0" mnemonicParsing="false" onAction="#validateAndAddNewCardToArrayListButtonOA" text="Validate &amp; Add New Card to ArrayList" />
+      <DatePicker fx:id="dateOfExpiryDP" layoutX="398.0" layoutY="16.0" />
+      <TextField fx:id="creditLimitTF" layoutX="397.0" layoutY="50.0" />
+      <Button layoutX="429.0" layoutY="367.0" mnemonicParsing="false" onAction="#searchAndLoadTableButtonOA" prefHeight="25.0" prefWidth="180.0" text="Search &amp; Load Table" />
+      <TableView fx:id="creditCardTV" layoutX="63.0" layoutY="156.0" prefHeight="200.0" prefWidth="501.0">
+        <columns>
+          <TableColumn fx:id="cardNoTC" maxWidth="910.0" minWidth="30.0" prefWidth="91.0" text="Card No" />
+          <TableColumn fx:id="holderNameTC" maxWidth="1325.0" minWidth="30.0" prefWidth="132.5" text="Holder Name" />
+            <TableColumn fx:id="gatewayNameTC" maxWidth="1490.0" minWidth="30.0" prefWidth="149.0" text="Gateway Name" />
+            <TableColumn fx:id="cardLimitTC" maxWidth="1275.0" minWidth="30.0" prefWidth="127.5" text="Card Limit" />
+        </columns>
+      </TableView>
+      <Label layoutX="39.0" layoutY="371.0" text="Gateway Name :" />
+      <TextField fx:id="cardLimitForFilteringTF" layoutX="126.0" layoutY="401.0" />
+      <Label layoutX="39.0" layoutY="405.0" prefHeight="17.0" prefWidth="77.0" text="Credit Limit :" />
+      <ComboBox fx:id="gatewayNameForFilteringCB" layoutX="132.0" layoutY="367.0" prefWidth="150.0" />
+      <ComboBox fx:id="cardTypeCB" layoutX="102.0" layoutY="116.0" prefHeight="25.0" prefWidth="150.0" />
+      <RadioButton fx:id="visaRadioButton" layoutX="116.0" layoutY="87.0" mnemonicParsing="false" text="Visa">
+         <toggleGroup>
+            <ToggleGroup fx:id="gatewayName" />
+         </toggleGroup>
+      </RadioButton>
+      <RadioButton fx:id="masterCardRadioButton" layoutX="177.0" layoutY="87.0" mnemonicParsing="false" text="Master Card" />
+      <Button layoutX="472.0" layoutY="405.0" mnemonicParsing="false" onAction="#showAverageCreditLimitFromLoadedTableViewButtonOA" prefHeight="91.0" prefWidth="110.0" text="Show Average Credit Limit from Loaded TableView" wrapText="true" />
+      <Label fx:id="messageLabel" layoutX="53.0" layoutY="451.0" prefHeight="60.0" prefWidth="248.0" />
+   </children>
+</AnchorPane>
